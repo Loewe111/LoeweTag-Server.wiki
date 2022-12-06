@@ -1,4 +1,1 @@
-# Using the Software
-_ToDo_
-
-# [Creating the Gamemode](https://github.com/Loewe111/LoeweTag-Server/wiki/Creating-a-gamemode)
+LoeweTag is a DIY LaserTag game meant to be cheap and easy to make, but to have all the functions of a normal game. It is made to be extendable and easily upgradable.
