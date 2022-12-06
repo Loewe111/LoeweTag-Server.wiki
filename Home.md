@@ -1,6 +1,5 @@
-# LoeweTag Wiki
-## Using the Software
+# Using the Software
 _ToDo_
 
-## Creating a Gamemode
+# Creating a Gamemode
 *link*
