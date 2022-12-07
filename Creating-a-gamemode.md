@@ -29,10 +29,10 @@ This is needed to load the gamemode when the server starts. The `path` is the pa
 First, you need to create a class called `game`. This class must contain the following functions, also export the class at the end of the file:
 ```js
 class game {
-  constructor(devices, ser) {
+  constructor(devices, link) {
     // This function is called when the game class is created
     // devices is an object containing the devices
-    // ser is the serial port
+    // link is the link object
   }
   init() {
     // This function is called when the gamemode is loaded
@@ -71,7 +71,7 @@ You need to create the following variables in the constructor:
 this.values = {}; //stores the values of the devices
 this.teams = []; //stores the teams
 this.players = []; //it is a list containing the ids of all participating players
-this.ser = ser; //the serial port
+this.link = link; //the link object
 Object.entries(devices).forEach(([key, value]) => { //adds all players to the players list and sets the values of the devices
   if(value.type == "gun"){
     this.values[key] = { //stores the values of the devices (you can change the standard values, and also add more if you want)
@@ -98,49 +98,35 @@ this.colors = [ //not needed, but it is useful, because the game uses these colo
   {name:"Orange",rgb:[255,128,0]}
 ];
 ```
-## Useful functions
-There some useful functions that you can use to make coding easier and to ensure compatibility:
+## The link object
+The link object is used to send data to the guns. The link object has the following functions:
+```js
+Link.setColor(colorArray: int[], id: int): boolean
+```
+This function is used to set the color of the guns. The colorArray is an array containing the rgb values of the color. The id is the id of the gun. The function returns true if it executed successfully, otherwise it returns false.
 
+```js
+Link.setGamestate(gamestate: int, id: int): boolean
+```
+This function is used to set the gamestate of the guns. The gamestate is an integer. The id is the id of the gun. The function returns true if it executed successfully, otherwise it returns false.
 
-This function is used to send a message to the gun, you can specify a specific id or leave it empty to send the message to all guns
-```js
-function encodeMessage(type, message, id){ 
-  if(id == undefined){
-    buf = "@"+type+message+"\n"
-  }else{
-    buf = id+"@"+type+message+"\n"
-  }
-  return buf
-}
-```
-This function is used to send a message with multiple valuesto the gun you can specify a specific id or leave it empty to send the message to all guns, this will take an arary as the message and send convert it to a string in a format that the gun can understand
-This is used to send the color values and the values of the devices
-```js
-function encodeMessages(type, messages, id){
-  if(id == undefined){
-    buf = "@"+type
-  }else{
-    buf = id+"@"+type
-  }
-  for(i of messages){
-    buf = buf + i + "#"
-  }
-  buf = buf.slice(0, -1)+"\n"
-  return buf
-}
-```
-Examples:
-```js
-this.ser.write(encodeMessages("color", [255, 0, 255])); //set the color of all guns to purple
-```
-```js
-this.ser.write(encodeMessages("values", [this.values[id].HP, this.values[id].MHP, this.values[id].SP, this.values[id].MSP, this.values[id].ATK, this.values[id].MATK, this.values[id].RT, this.values[id].PTS, this.values[id].KILL], id)); //send the values of the device with the id "id" to the gun with the id "id"
-```
-```js
-this.ser.write(encodeMessage("gamestate", 1)); //Set the gamestate to 1 (waiting to start)
-```
-## Gamestates
+### Gamestates
 The gamestates are used to tell the guns what to do. The gamestates are:
 - 0: Game is stopped
 - 1: Game is waiting to start
 - 2: Game is running
+
+```js
+Link.setValues(values: object, id: int): boolean
+```
+This function is used to set the values of the guns. The values is an object containing the values. The id is the id of the gun. The function returns true if it executed successfully, otherwise it returns false.
+Required values:
+- `int` HP: Health of the player
+- `int` MHP: Max health of the player
+- `int` SP: Shield of the player
+- `int` MSP: Max shield of the player
+- `int` ATK: Attack of the player
+- `int` RT: Reload time of the player
+- `int` PTS: Points of the player
+- `int` KILL: Kills of the player
+
