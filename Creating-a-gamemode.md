@@ -11,7 +11,21 @@ In the config file, you need to add the following code:
     "description":"Your gamemode description",
     "version":1, 
     "versionString": "v1.0",
-    "hasTeams": true
+    "hasTeams": true, //if this is true, there will be a teams button in the GUI
+    "hasSettings": true, //if this is true, there will be a settings button in the GUI
+    "settings": { //define settings here (only needed if hasSettings is true)
+        "your-setting":{
+          "name":"Your Setting", //the name of the setting
+          "type":"number", //the type of the setting (number / boolean)
+          "default": 0, //the default value of the setting
+          "unit": "sec" //the unit of the setting (only needed if type is number)
+        },
+        "your-second-setting":{
+          "name":"Your Second Setting",
+          "type":"boolean",
+          "default": false
+        }
+    }
 }
 ```
 ## Adding the gamemode to the gamemode list
@@ -60,6 +74,12 @@ class game {
     // This function is only needed if the gamemode has teams (hasTeams is true in the config file)
     // This function is called when the teams are set using the GUI
     // Teams is an object containing the player id as the key and the team id as the value
+  }
+
+  setSettings(settings) {
+    // This function is only needed if the gamemode has settings (hasSettings is true in the config file)
+    // This function is called when the settings are set using the GUI
+    // settings is an object containing the setting name as the key and the setting value as the value
   }
 }
 
@@ -129,4 +149,3 @@ Required values:
 - `int` RT: Reload time of the player
 - `int` PTS: Points of the player
 - `int` KILL: Kills of the player
-
