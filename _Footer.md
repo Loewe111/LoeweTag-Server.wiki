@@ -1,0 +1,1 @@
+LoeweTag is licensed under the [MIT LICENSE](https://github.com/Loewe111/LoeweTag-Server/blob/master/LICENSE) | © Loewe_111
